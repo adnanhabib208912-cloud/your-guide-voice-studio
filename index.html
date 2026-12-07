@@ -1,1 +1,74 @@
-
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YOUR GUIDE AI Voice Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0c0f;color:#f5f5f5;font-family:Arial,sans-serif}
+header{padding:22px;background:#151515;border-bottom:1px solid #66532d}
+.brand{color:#d7b66d;letter-spacing:3px;font-size:13px}
+h1{font-size:23px;margin:8px 0 0}
+main{max-width:720px;margin:auto;padding:16px}
+.card{background:#17191e;border:1px solid #30333a;border-radius:14px;padding:16px;margin-bottom:15px}
+h2{font-size:16px;margin:0 0 14px}
+select,textarea{width:100%;background:#101216;color:white;border:1px solid #41444c;border-radius:10px;padding:13px;font-size:15px}
+textarea{height:230px;resize:vertical;line-height:1.7}
+.voices{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.voice{padding:13px;text-align:left;background:#22252b;color:white;border:1px solid #41444c;border-radius:10px;font-size:14px}
+.voice.active{border:1px solid #d7b66d;background:#302a1d}
+button{cursor:pointer}
+.gold{width:100%;padding:14px;background:#d7b66d;color:#17130b;border:0;border-radius:10px;font-weight:bold;font-size:15px;margin-top:12px}
+.note{font-size:12px;color:#aaa;line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">YOUR GUIDE</div>
+<h1>AI Voice Studio</h1>
+</header>
+<main>
+<section class="card">
+<h2>আপনার পছন্দের কণ্ঠ নির্বাচন করুন</h2>
+<div class="voices" id="voices">
+<button class="voice active" data-v="satvik">পুরুষ ১ — Satvik</button>
+<button class="voice" data-v="anirban">পুরুষ ২ — Anirban</button>
+<button class="voice" data-v="nakul">পুরুষ ৩ — Nakul</button>
+<button class="voice" data-v="vasant">পুরুষ ৪ — Vasant</button>
+<button class="voice" data-v="siddhant">পুরুষ ৫ — Siddhant</button>
+<button class="voice" data-v="charvi">নারী ১ — Charvi</button>
+<button class="voice" data-v="ahana">নারী ২ — Ahana</button>
+<button class="voice" data-v="vaidehi">নারী ৩ — Vaidehi</button>
+<button class="voice" data-v="malini">নারী ৪ — Malini</button>
+<button class="voice" data-v="jahnavi">নারী ৫ — Jahnavi</button>
+</div>
+</section>
+<section class="card">
+<h2>আপনার Voice Script লিখুন</h2>
+<textarea id="script" placeholder='<speed ratio="1.0"/><volume ratio="1.05"/>স্বাগতম, ইওর গাইডে। আজ আমরা জানব...'></textarea>
+<button class="gold" id="generate">ভয়েস তৈরি করুন</button>
+<p class="note" id="status">ভয়েস ইঞ্জিন সংযুক্তির কাজ বাকি। পরবর্তী ধাপে ব্রাউজারে চলা বাংলা AI মডেল যুক্ত হবে।</p>
+</section>
+<section class="card">
+<h2>তৈরি হওয়া অডিও</h2>
+<audio id="player" controls style="width:100%"></audio>
+<p class="note">AI মডেল যুক্ত হলে এখানে অডিও শুনতে ও ডাউনলোড করতে পারবেন।</p>
+</section>
+</main>
+<script>
+let selected="satvik";
+document.querySelectorAll(".voice").forEach(b=>{
+ b.onclick=()=>{
+  document.querySelectorAll(".voice").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+  selected=b.dataset.v;
+ };
+});
+document.getElementById("generate").onclick=()=>{
+ document.getElementById("status").textContent=
+ "AI ভয়েস মডেল এখনো যুক্ত হয়নি। পরবর্তী ধাপে এটি সংযুক্ত করা হবে।";
+};
+</script>
+</body>
+  </html>
